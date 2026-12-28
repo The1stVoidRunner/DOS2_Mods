@@ -25,4 +25,4 @@ My mods for Divinity: Original Sin 2 - Definitive Edition.
 ## Credits
 
 - [Norbyte](https://github.com/Norbyte/ositools) for the Script Extender
-- [LaughingLeader](https://github.com/LaughingLeader/LeaderLib) for LeaderLib, which the optional mod menu uses
+- [LaughingLeader](https://github.com/LaughingLeader-DOS2-Mods/LeaderLib) for LeaderLib, which the optional mod menu uses
