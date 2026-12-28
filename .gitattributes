@@ -1,0 +1,4 @@
+# Keep every file exactly as it is in the mods
+* -text
+*.pak binary
+*.lsb binary

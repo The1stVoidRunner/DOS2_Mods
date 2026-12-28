@@ -1,0 +1,5 @@
+{
+	"RequiredExtensionVersion": 56,
+	"ModTable": "LeadershipSelfBuff",
+	"FeatureFlags": ["Lua"]
+}

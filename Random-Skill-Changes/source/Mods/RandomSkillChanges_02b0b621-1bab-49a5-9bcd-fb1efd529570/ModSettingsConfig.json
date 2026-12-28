@@ -1,0 +1,52 @@
+{
+	"TitleColor": "#E69138",
+	"Data": {
+		"Flags": [
+			{
+				"Type": "Global",
+				"Entries": [
+					"RandomSkillChanges_Farsight",
+					"RandomSkillChanges_Onslaught",
+					"RandomSkillChanges_BlitzAttack",
+					"RandomSkillChanges_ElementalArrowheads",
+					"RandomSkillChanges_LeaderBonus"
+				],
+				"Settings": {
+					"All": { "Enabled": true }
+				}
+			}
+		],
+		"Variables": {
+			"NamePrefix": "RandomSkillChanges_",
+			"Entries": {
+				"FarsightSP": { "Value": 0, "Min": 0, "Max": 3, "Increment": 1 },
+				"OnslaughtDamage": { "Value": 100, "Min": 60, "Max": 150, "Increment": 5 },
+				"OnslaughtSP": { "Value": 3, "Min": 0, "Max": 3, "Increment": 1 },
+				"BlitzTargets": { "Value": 3, "Min": 2, "Max": 6, "Increment": 1 },
+				"ArrowheadsRange": { "Value": 5, "Min": 3, "Max": 13, "Increment": 1 }
+			}
+		}
+	},
+	"MenuOrder": [
+		{
+			"Name": "RandomSkillChanges_Section_Farsight",
+			"Entries": ["RandomSkillChanges_Farsight", "FarsightSP"]
+		},
+		{
+			"Name": "RandomSkillChanges_Section_Onslaught",
+			"Entries": ["RandomSkillChanges_Onslaught", "OnslaughtDamage", "OnslaughtSP"]
+		},
+		{
+			"Name": "RandomSkillChanges_Section_Blitz",
+			"Entries": ["RandomSkillChanges_BlitzAttack", "BlitzTargets"]
+		},
+		{
+			"Name": "RandomSkillChanges_Section_Arrowheads",
+			"Entries": ["RandomSkillChanges_ElementalArrowheads", "ArrowheadsRange"]
+		},
+		{
+			"Name": "RandomSkillChanges_Section_Leadership",
+			"Entries": ["RandomSkillChanges_LeaderBonus"]
+		}
+	]
+}
