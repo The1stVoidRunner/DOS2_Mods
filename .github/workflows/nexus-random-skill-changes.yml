@@ -1,0 +1,59 @@
+name: Upload Random Skill Changes to Nexus
+
+# Only runs when someone clicks "Run workflow" on the Actions tab.
+# Needs the NEXUSMODS_API_KEY secret (Settings > Secrets and variables > Actions).
+
+on:
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: Upload to Nexus (leave off to only run the checks)
+        type: boolean
+        default: false
+      changelog:
+        description: Changelog for this version (optional)
+        type: string
+        required: false
+      archive_old:
+        description: Archive the old version on Nexus
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency: nexus-random-skill-changes
+
+env:
+  MOD_FOLDER: Random-Skill-Changes
+  MOD_ID: "11033770983527"
+  FILE_ID: "700981"
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the mod and the Nexus IDs
+        id: check
+        env:
+          NEXUS_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+        run: python3 .github/scripts/check_mod.py
+
+      - name: Zip the mod
+        run: zip -j Random-Skill-Changes.zip "$MOD_FOLDER"/download/*.pak
+
+      - name: Upload to Nexus
+        if: ${{ inputs.upload }}
+        uses: Nexus-Mods/upload-action@98532f7670c27cbecc78fae03fa3e278147827e2 # v1.0.0-beta.11
+        with:
+          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
+          file_id: ${{ env.FILE_ID }}
+          mod_id: ${{ env.MOD_ID }}
+          filename: Random-Skill-Changes.zip
+          display_name: Random Skill Changes
+          version: ${{ steps.check.outputs.version }}
+          changelog: ${{ inputs.changelog }}
+          archive_existing_version: ${{ inputs.archive_old }}
+          update_mod_version: true
