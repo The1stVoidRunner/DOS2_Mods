@@ -2,3 +2,5 @@
 * -text
 *.pak binary
 *.lsb binary
+*.lsf binary
+*.lsfx binary

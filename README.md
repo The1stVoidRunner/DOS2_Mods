@@ -7,6 +7,7 @@ My mods for Divinity: Original Sin 2 - Definitive Edition.
 | [Lead Your Party](Lead-Your-Party) | 1.1 | Increases the range of Leadership and lets the leader benefit from it too | Required |
 | [Random Skill Changes](Random-Skill-Changes) | 1.4 | Changes Farsight, Onslaught, Blitz Attack, Elemental Arrowheads, Provoke and Leadership, with an optional mod menu | Required |
 | [Free Bless - Balanced (Innate)](Free-Bless-Balanced) | 1.1.1 | Bless costs no Source and no Memory, but more AP and a longer cooldown | Existing saves only |
+| [Classic Inner Demon](Classic-Inner-Demon) | 1.0 | Brings back the original Inner Demon body, skin and effect | Not needed |
 
 ## Installation
 
