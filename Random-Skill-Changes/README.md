@@ -1,6 +1,6 @@
 # Random Skill Changes
 
-Version 1.3.3
+Version 1.4
 
 Some skill changes me and my friend came up with while keeping it balanced (for the most part).
 
@@ -12,6 +12,9 @@ Some skill changes me and my friend came up with while keeping it balanced (for 
 | Onslaught | Costs 3 SP | 2 SP |
 | Blitz Attack | Hits up to 3 enemies | 2 enemies |
 | Elemental Arrowheads | 5m range | 3m |
+| Provoke | Costs 1 AP | 2 AP |
+| Provoke | 10m radius | 4m |
+| Provoke | Lasts 3 turns | 1 turn |
 | Leadership | 13m range | 8m |
 | Leadership | The leader gets the bonus too | Allies only |
 
@@ -31,9 +34,11 @@ Install [LeaderLib](https://steamcommunity.com/sharedfiles/filedetails/?id=14994
 | Onslaught SP cost | 0 to 3 | 3 |
 | Blitz Attack max enemies | 2 to 6 | 3 |
 | Elemental Arrowheads range | 3m to 13m | 5m |
+| Provoke AP cost | 0 to 4 | 1 |
+| Provoke radius | 4m to 13m | 10m |
 | Leader bonus | On or off | On |
 
-In multiplayer, the host's settings apply to everyone. Farsight's Memory cost isn't part of the menu.
+In multiplayer, the host's settings apply to everyone. Farsight's Memory cost isn't part of the menu, and Provoke's duration can only be turned on or off with the rest of its changes.
 
 ## Compatibility
 

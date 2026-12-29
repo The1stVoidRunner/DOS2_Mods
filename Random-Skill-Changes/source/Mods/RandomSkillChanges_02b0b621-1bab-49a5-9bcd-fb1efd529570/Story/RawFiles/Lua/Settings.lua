@@ -5,6 +5,7 @@ local MOD_UUID = "02b0b621-1bab-49a5-9bcd-fb1efd529570"
 
 -- toggle and slider are the setting names from ModSettingsConfig.json
 -- original is the value from the base game, used when the toggle is off
+-- status is for changing how many turns a status lasts, instead of an attribute
 local SKILL_CHANGES = {
 	{
 		skill = "Target_Farsight",
@@ -46,7 +47,32 @@ local SKILL_CHANGES = {
 		default = 5,
 		original = 3,
 	},
+	{
+		skill = "Shout_Taunt", -- Provoke
+		attribute = "ActionPoints",
+		toggle = "RandomSkillChanges_Provoke",
+		slider = "ProvokeAP",
+		default = 1,
+		original = 2,
+	},
+	{
+		skill = "Shout_Taunt",
+		attribute = "AreaRadius",
+		toggle = "RandomSkillChanges_Provoke",
+		slider = "ProvokeRadius",
+		default = 10,
+		original = 4,
+	},
+	{
+		skill = "Shout_Taunt",
+		status = "TAUNTED",
+		toggle = "RandomSkillChanges_Provoke",
+		default = 3, -- no slider, enemies could be taunted forever with a 5 turn cooldown
+		original = 1,
+	},
 }
+
+local SECONDS_PER_TURN = 6
 
 local firstRun = true
 
@@ -88,22 +114,59 @@ local function GetSliderValue(name, default)
 	return math.floor(value + 0.5)
 end
 
+-- Both of these return true if something changed
+local function SetAttribute(skill, attribute, value)
+	if skill[attribute] == value then
+		return false
+	end
+
+	skill[attribute] = value
+	return true
+end
+
+local function SetStatusDuration(skill, statusId, turns)
+	local duration = turns * SECONDS_PER_TURN
+	local properties = skill.SkillProperties
+	local changed = false
+
+	for _, property in pairs(properties) do
+		if property.Action == statusId and property.Duration ~= duration then
+			property.Duration = duration
+			changed = true
+		end
+	end
+
+	if changed then
+		-- Has to be assigned again, editing the table isn't enough
+		skill.SkillProperties = properties
+	end
+
+	return changed
+end
+
 function ApplySkillSettings()
 	local skillsToSync = {}
 
 	for _, change in ipairs(SKILL_CHANGES) do
 		local value = change.original
 		if IsSettingEnabled(change.toggle) then
-			value = GetSliderValue(change.slider, change.default)
+			value = change.default
+			if change.slider then
+				value = GetSliderValue(change.slider, change.default)
+			end
 		end
 
 		local skill = Ext.Stats.Get(change.skill)
 		if skill ~= nil then
-			if skill[change.attribute] ~= value then
-				skill[change.attribute] = value
-				skillsToSync[change.skill] = true
-			elseif firstRun then
-				-- Make sure everyone in multiplayer starts with the same values
+			local changed
+			if change.status then
+				changed = SetStatusDuration(skill, change.status, value)
+			else
+				changed = SetAttribute(skill, change.attribute, value)
+			end
+
+			-- On the first run, make sure everyone in multiplayer starts with the same values
+			if changed or firstRun then
 				skillsToSync[change.skill] = true
 			end
 		end

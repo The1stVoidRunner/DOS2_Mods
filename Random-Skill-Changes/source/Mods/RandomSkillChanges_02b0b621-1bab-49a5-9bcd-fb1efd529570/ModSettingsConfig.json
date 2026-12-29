@@ -9,6 +9,7 @@
 					"RandomSkillChanges_Onslaught",
 					"RandomSkillChanges_BlitzAttack",
 					"RandomSkillChanges_ElementalArrowheads",
+					"RandomSkillChanges_Provoke",
 					"RandomSkillChanges_LeaderBonus"
 				],
 				"Settings": {
@@ -23,7 +24,9 @@
 				"OnslaughtDamage": { "Value": 100, "Min": 60, "Max": 150, "Increment": 5 },
 				"OnslaughtSP": { "Value": 3, "Min": 0, "Max": 3, "Increment": 1 },
 				"BlitzTargets": { "Value": 3, "Min": 2, "Max": 6, "Increment": 1 },
-				"ArrowheadsRange": { "Value": 5, "Min": 3, "Max": 13, "Increment": 1 }
+				"ArrowheadsRange": { "Value": 5, "Min": 3, "Max": 13, "Increment": 1 },
+				"ProvokeAP": { "Value": 1, "Min": 0, "Max": 4, "Increment": 1 },
+				"ProvokeRadius": { "Value": 10, "Min": 4, "Max": 13, "Increment": 1 }
 			}
 		}
 	},
@@ -43,6 +46,10 @@
 		{
 			"Name": "RandomSkillChanges_Section_Arrowheads",
 			"Entries": ["RandomSkillChanges_ElementalArrowheads", "ArrowheadsRange"]
+		},
+		{
+			"Name": "RandomSkillChanges_Section_Provoke",
+			"Entries": ["RandomSkillChanges_Provoke", "ProvokeAP", "ProvokeRadius"]
 		},
 		{
 			"Name": "RandomSkillChanges_Section_Leadership",

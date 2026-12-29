@@ -27,6 +27,14 @@ local TEXT = {
 	ArrowheadsRange = "Elemental Arrowheads: Range (m)",
 	ArrowheadsRange_Description = "Original: 3. This mod's default: 5.",
 
+	Section_Provoke = "Provoke",
+	Provoke = "Enable Provoke Changes",
+	Provoke_Description = "Provoke lasts 3 turns. When off, Provoke goes back to 2 AP, a 4m radius and 1 turn.",
+	ProvokeAP = "Provoke: AP Cost",
+	ProvokeAP_Description = "Original: 2. This mod's default: 1.",
+	ProvokeRadius = "Provoke: Radius (m)",
+	ProvokeRadius_Description = "Original: 4. This mod's default: 10.",
+
 	Section_Leadership = "Leadership",
 	LeaderBonus = "Enable Leader Bonus",
 	LeaderBonus_Description = "Party members with Leadership also get its bonus themselves: +2% Dodging and +3% to elemental and poison resistances per level. This also controls the leader bonus from the Lead Your Party mod.",
